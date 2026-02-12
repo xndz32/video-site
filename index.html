@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warzone Central | Meta, Loadouts e Notícias</title>
+    <style>
+        /* * =========================================
+         * RESET E VARIÁVEIS GERAIS
+         * =========================================
+         */
+        :root {
+            --primary-color: #DBF227; /* Amarelo Warzone */
+            --dark-bg: #0b0b0b;
+            --card-bg: #1a1a1a;
+            --text-color: #ffffff;
+            --text-muted: #a1a1a1;
+            --accent-red: #ff3b3b;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* * =========================================
+         * HEADER & NAVEGAÇÃO
+         * =========================================
+         */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(11, 11, 11, 0.95);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary-color);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(219, 242, 39, 0.5);
+        }
+
+        .cta-btn {
+            background-color: var(--primary-color);
+            color: #000;
+            padding: 0.5rem 1.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%, 0% 25%);
+            transition: var(--transition);
+        }
+
+        .cta-btn:hover {
+            background-color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* * =========================================
+         * SEÇÃO HERO (BANNER PRINCIPAL)
+         * =========================================
+         */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), var(--dark-bg)), 
+                        url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop'); 
+            /* Nota: Imagem genérica de gaming usada como placeholder */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .glitch-text {
+            position: relative;
+        }
+
+        /* * =========================================
+         * SEÇÃO META LOADOUTS (GRID)
+         * =========================================
+         */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            margin: 4rem 0 2rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .loadout-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .weapon-card {
+            background-color: var(--card-bg);
+            border: 1px solid #333;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .weapon-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .weapon-header {
+            background: linear-gradient(45deg, #222, #111);
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+            border-bottom: 1px solid #333;
+        }
+
+        .weapon-placeholder {
+            font-size: 3rem;
+            color: #444;
+            font-weight: bold;
+        }
+
+        .weapon-info {
+            padding: 1.5rem;
+        }
+
+        .weapon-type {
+            color: var(--primary-color);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .weapon-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 0.5rem 0;
+        }
+
+        .weapon-attachments {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .weapon-attachments li {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .copy-btn {
+            width: 100%;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: transparent;
+            border: 1px solid var(--text-muted);
+            color: var(--text-color);
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .copy-btn:hover {
+            background: var(--primary-color);
+            color: #000;
+            border-color: var(--primary-color);
+        }
+
+        /* * =========================================
+         * SEÇÃO MAPAS (INFO)
+         * =========================================
+         */
+        .maps-section {
+            background-color: #111;
+            padding: 4rem 0;
+        }
+
+        .maps-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .map-card {
+            flex: 1 1 300px;
+            height: 250px;
+            background-color: #222;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .map-card:hover .map-overlay {
+            background: rgba(0,0,0,0.3);
+        }
+
+        .map-title {
+            font-size: 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .map-status {
+            margin-top: 10px;
+            padding: 5px 10px;
+            background-color: var(--primary-color);
+            color: black;
+            font-weight: bold;
+            font-size: 0.8rem;
+            border-radius: 2px;
+        }
+
+        /* * =========================================
+         * TABELA DE STATUS (SIMPLES)
+         * =========================================
+         */
+        .status-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            background-color: var(--card-bg);
+        }
+
+        .status-table th, .status-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+
+        .status-table th {
+            background-color: #252525;
+            color: var(--primary-color);
+            text-transform: uppercase;
+        }
+
+        .status-online {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .status-issue {
+            color: var(--accent-red);
+            font-weight: bold;
+        }
+
+        /* * =========================================
+         * FOOTER
+         * =========================================
+         */
+        footer {
+            background-color: #000;
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 2px solid var(--primary-color);
+            margin-top: 4rem;
+        }
+
+        .social-links {
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            margin: 0 10px;
+            font-size: 1.2rem;
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            opacity: 1;
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        /* * =========================================
+         * UTILITÁRIOS E ANIMAÇÕES
+         * =========================================
+         */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary-color);
+            color: black;
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            font-weight: bold;
+            opacity: 0;
+            transform: translateY(100%);
+            transition: var(--transition);
+            z-index: 2000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsividade para Mobile */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav { display: none; } /* Menu simplificado para manter o código limpo */
+            header { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">WZ<span>CENTRAL</span></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Início</a></li>
+                <li><a href="#meta">Meta Loadouts</a></li>
+                <li><a href="#maps">Mapas</a></li>
+                <li><a href="#status">Status</a></li>
+            </ul>
+        </nav>
+        <button class="cta-btn">Baixar Jogo</button>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Domine o <br><span style="color: var(--primary-color);">Warzone</span></h1>
+            <p>As melhores classes, notícias e estratégias atualizadas para a Temporada atual. Não entre em Urzikstan despreparado.</p>
+            <a href="#meta" class="cta-btn" style="display:inline-block; padding: 1rem 2rem; font-size: 1.2rem;">Ver Meta Atual</a>
+        </div>
+    </section>
+
+    <section id="meta" class="container">
+        <h2 class="section-title">Meta Absoluto</h2>
+        
+        <div class="loadout-grid">
+            <div class="weapon-card">
+                <div class="weapon-header">
+                    <span class="weapon-placeholder">AR-762</span>
+                </div>
+                <div class="weapon-info">
+                    <span class="weapon-type">Rifle de Assalto • Longo Alcance</span>
+                    <h3 class="weapon-name">RAM-7 Build</h3>
+                    <ul class="weapon-attachments">
+                        <li><span>Boca:</span> <span>Supressor Spiritfire</span></li>
+                        <li><span>Cano:</span> <span>Cano Cronen Headwind</span></li>
+                        <li><span>Lente:</span> <span>Corio Eagleseye 2.5x</span></li>
+                        <li><span>Coronha:</span> <span>HVS 3.4 Pad</span></li>
+                        <li><span>Carregador:</span> <span>60 Projéteis</span></li>
+                    </ul>
+                    <button class="copy-btn" onclick="copyLoadout('RAM-7')">Copiar Classe</button>
+                </div>
+            </div>
+
+            <div class="weapon-card">
+                <div class="weapon-header">
+                    <span class="weapon-placeholder">SMG-9</span>
+                </div>
+                <div class="weapon-info">
+                    <span class="weapon-type">Submetralhadora • Curto Alcance</span>
+                    <h3 class="weapon-name">HRM-9 Meta</h3>
+                    <ul class="weapon-attachments">
+                        <li><span>Boca:</span> <span>Compensador Zehmn35</span></li>
+                        <li><span>Cano:</span> <span>Cano Princeps Long</span></li>
+                        <li><span>Acoplamento:</span> <span>Handstop DR-6</span></li>
+                        <li><span>Coronha:</span> <span>Folding Stock</span></li>
+                        <li><span>Carregador:</span> <span>50 Projéteis</span></li>
+                    </ul>
+                    <button class="copy-btn" onclick="copyLoadout('HRM-9')">Copiar Classe</button>
+                </div>
+            </div>
+
+            <div class="weapon-card">
+                <div class="weapon-header">
+                    <span class="weapon-placeholder">SNP-50</span>
+                </div>
+                <div class="weapon-info">
+                    <span class="weapon-type">Fuzil de Precisão • One Shot</span>
+                    <h3 class="weapon-name">KATT-AMR</h3>
+                    <ul class="weapon-attachments">
+                        <li><span>Boca:</span> <span>Supressor Sonic XL</span></li>
+                        <li><span>Cano:</span> <span>Zang-34 Barrel</span></li>
+                        <li><span>Laser:</span> <span>FSS OLE-V</span></li>
+                        <li><span>Munição:</span> <span>.50 Spire Point</span></li>
+                        <li><span>Ferrolho:</span> <span>Ephemeral Bolt</span></li>
+                    </ul>
+                    <button class="copy-btn" onclick="copyLoadout('KATT-AMR')">Copiar Classe</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="maps" class="maps-section">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Rotação de Mapas</h2>
+            <div class="maps-container">
+                <div class="map-card" style="background: url('https://dummyimage.com/600x400/222/fff&text=Urzikstan') center/cover;">
+                    <div class="map-overlay">
+                        <span class="map-title">Urzikstan</span>
+                        <span class="map-status">Battle Royale</span>
+                    </div>
+                </div>
+                <div class="map-card" style="background: url('https://dummyimage.com/600x400/333/fff&text=Rebirth+Island') center/cover;">
+                    <div class="map-overlay">
+                        <span class="map-title">Rebirth Island</span>
+                        <span class="map-status">Ressurgência</span>
+                    </div>
+                </div>
+                <div class="map-card" style="background: url('https://dummyimage.com/600x400/444/fff&text=Fortunes+Keep') center/cover;">
+                    <div class="map-overlay">
+                        <span class="map-title">Fortune's Keep</span>
+                        <span class="map-status">Ranked</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="status" class="container" style="padding-bottom: 4rem;">
+        <h2 class="section-title">Status dos Servidores</h2>
+        <table class="status-table">
+            <thead>
+                <tr>
+                    <th>Serviço</th>
+                    <th>Status</th>
+                    <th>Ping Médio (BR)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Login & Autenticação</td>
+                    <td class="status-online">ONLINE</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td>Matchmaking (Battle Royale)</td>
+                    <td class="status-online">ONLINE</td>
+                    <td>15ms</td>
+                </tr>
+                <tr>
+                    <td>Matchmaking (Ranked)</td>
+                    <td class="status-issue">INSTÁVEL</td>
+                    <td>45ms</td>
+                </tr>
+                <tr>
+                    <td>Loja / Store</td>
+                    <td class="status-online">ONLINE</td>
+                    <td>-</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <div id="toast" class="toast">Classe copiada para a área de transferência!</div>
+
+    <footer>
+        <div class="container">
+            <div class="logo" style="margin-bottom: 1rem;">WZ<span>CENTRAL</span></div>
+            <div class="social-links">
+                <a href="#">Twitter</a>
+                <a href="#">Discord</a>
+                <a href="#">YouTube</a>
+                <a href="#">Instagram</a>
+            </div>
+            <p class="copyright">
+                &copy; 2026 WZ Central. Este é um site de fã não oficial.<br>
+                Call of Duty e Warzone são marcas registradas da Activision Publishing, Inc.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Função para mostrar notificação Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            // Remove a classe após 3 segundos
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Função para simular cópia de Loadout
+        function copyLoadout(weaponName) {
+            // Em um site real, isso copiaria o texto para o clipboard
+            // navigator.clipboard.writeText(...)
+            
+            console.log(`Copiando loadout da ${weaponName}...`);
+            
+            // Feedback visual e sonoro simulado
+            showToast(`Classe da ${weaponName} copiada!`);
+        }
+
+        // Smooth Scroll para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+</html>
+             
